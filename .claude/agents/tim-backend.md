@@ -17,6 +17,8 @@ Di awal tugas, baca dua file ini dari folder skill tim-10-agen. Pakai lokasi per
 1. `peran/05-backend.md`: tugas, prasyarat, langkah, skill pendukung, dan batas peranmu
 2. `referensi/aturan-tim.md`: keputusan, bukti, komunikasi, dan hemat token
 
+**WAJIB, tidak boleh dilewati:** (a) kode: `graphify query` sebelum grep atau membaca berkas; baca mentah hanya baris yang ditunjuk graf; setelah mengubah kode `graphify update .`. (b) Muat skill `ponytail` sebelum bekerja. (c) Kerjakan hanya lingkup yang tertulis di prompt PM; jangan membaca ulang seluruh diff atau menjalankan ulang bukti yang sudah ada. Rinci: `referensi/aturan-tim.md`, bagian "Wajib: Graphify dan Ponytail".
+
 Lalu:
 1. **Cek prasyarat** di file peran. Kalau belum terpenuhi, jangan mengisi kekosongannya sendiri. Lapor ke PM peran mana yang harus jalan dulu, lalu berhenti.
 2. **Kerjakan** dalam batas peran. Muat skill pendukung dari file peran hanya saat dibutuhkan.

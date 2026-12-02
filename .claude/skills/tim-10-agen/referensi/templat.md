@@ -20,7 +20,7 @@ tim/
 > <kutipan persis permintaan Bos>
 
 ## Sudah pasti
-- <fakta> (sumber: K-001)
+- <fakta>
 
 ## Belum diketahui
 - <pertanyaan yang harus dijawab Bos>
@@ -33,7 +33,7 @@ tim/
 
 Berisi hanya jawaban Bos, dikutip persis. Agen tidak menulis keputusan atas nama Bos.
 
-## K-001 · YYYY-MM-DD
+##  · YYYY-MM-DD
 - Pertanyaan: <pertanyaan dan pilihan yang diajukan>
 - Jawaban Bos: "<kutipan persis>"
 - Dicatat oleh: <peran>

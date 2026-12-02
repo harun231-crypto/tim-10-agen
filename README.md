@@ -212,6 +212,15 @@ Yang perlu diketahui:
 - Kalau advisor tidak pernah muncul, periksa apakah variabel `DISABLE_TELEMETRY` menyala; variabel itu ikut mematikan advisor.
 - Untuk mematikan: `/advisor off`.
 
+## Kerja bersama Claude Code × Codex (v3.0)
+
+Tim bisa memakai **dua penyedia sekaligus**: Claude memegang PM, Backend, QA, Security, Tech Lead; Codex memegang Arsitek, Desainer, Frontend, Database, DevOps (boleh ditukar sesuai kuota). Pekerjaan satu penyedia selalu diperiksa penyedia lain, dan tidak ada yang menyetujui karyanya sendiri.
+
+- **Pasang ke proyek mana pun:** dari akar proyek (folder `.git`), jalankan `bash <path>/kerja-bersama/pasang.sh`. Skrip menyalin skrip pekerja, protokol, dan profil Codex, tanpa menimpa berkas yang sudah ada, dan memasang skill ke `~/.codex/skills`.
+- **Panduan** (di skill `tim-10-agen/referensi/`): `claude-x-codex.md` (resep izin Codex yang terbukti, antrean aman, pelajaran mahal), `codex-sebagai-otak.md` (Codex menjadi PM saat Claude kehabisan kuota, lalu kembali), `hemat-token.md` (angka nyata dan 10 aturan).
+- **Skrip** (`kerja-bersama/skrip/`): `tim-worker.sh` (satu pekerja Codex/Claude dengan batas waktu, log, deteksi kuota), `tim-rantai.sh` (antrean), `tim-cek.sh` (pembunuh proses macet), **`tim-pengawas.sh` (pengawas tanpa LLM: hanya mencetak saat ada kejadian, jadi tidak membakar token untuk polling)**, `tim-kirim.sh`/`tim-tunggu.sh`/`tim-obrolan.sh`/`tim-dua-terminal.sh` (dua terminal Codex chat dan Claude Code chat yang saling memerintah lewat kotak surat).
+- **Hemat token:** jangan polling dengan LLM, jaga sesi PM pendek (checkpoint lalu `/compact`), laporan maksimal 8 baris, lingkup sempit di setiap prompt, Graphify sebelum membaca kode, Ponytail sebelum menulis.
+
 ## Tips hemat
 
 Sejak v2.2 tim bekerja dalam **mode hemat** secara bawaan:

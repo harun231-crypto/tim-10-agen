@@ -1,8 +1,8 @@
 {
   "name": "tim",
   "displayName": "Tim 10 Agen",
-  "version": "2.3.0",
-  "description": "Tim 10 agen untuk membangun aplikasi dan web: Bos bicara dengan PM, PM memanggil arsitek, desainer, mobile/frontend, backend, database, QA, security, devops, dan tech lead. Termasuk 16 skill pendukung.",
+  "version": "3.0.0",
+  "description": "Tim 10 agen untuk membangun aplikasi dan web: Bos bicara dengan PM, PM memanggil arsitek, desainer, mobile/frontend, backend, database, QA, security, devops, dan tech lead. Termasuk 16 skill pendukung. Mendukung kerja bersama Claude Code × Codex (skrip pekerja, antrean aman, Codex sebagai PM cadangan) dan aturan hemat token.",
   "author": {
     "name": "harun231-crypto",
     "url": "https://github.com/harun231-crypto"
@@ -11,11 +11,14 @@
   "repository": "https://github.com/harun231-crypto/tim-10-agen",
   "license": "MIT",
   "keywords": [
-    "multi-agent",
-    "web",
+    "claude-code",
+    "codex",
+    "hemat-token",
+    "indonesia",
     "mobile",
+    "multi-agent",
     "tim",
-    "indonesia"
+    "web"
   ],
   "skills": "./.claude/skills/",
   "agents": [

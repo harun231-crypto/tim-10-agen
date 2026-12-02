@@ -53,6 +53,16 @@ Panggil agen dengan tool Agent, `subagent_type` = nama agen di tabel. Kalau tool
 - jawaban Bos yang relevan, sebagai nomor K-… (bukan ringkasanmu)
 - kalau ini perbaikan: laporan yang menyebut peran itu
 
+**Blok wajib di setiap prompt agen.** Tempel apa adanya, lalu isi lingkupnya:
+```
+WAJIB (aturan-tim.md, bagian "Wajib: Graphify dan Ponytail"):
+- Kode: `graphify query` sebelum grep/baca; baca mentah hanya baris yang sudah ditunjuk graf. Setelah mengubah kode: `graphify update .`.
+- Muat skill <ponytail untuk pembangun | ponytail-review untuk pemeriksa> sebelum bekerja.
+- Lingkup (hanya ini): <butir konkret>. Tidak diperiksa: <butir>. Bukti sudah ada: <build/test PM>. Jangan ulang.
+- Target waktu: <menit>. Balas maks 8 baris, path bukan isi.
+```
+Untuk Codex, blok yang sama ditulis di berkas tugas (`tim/laporan/<batch>/tugas-codex-*.md`), dan Codex dijalankan dengan `-c model_reasoning_effort=medium` lewat `run_in_background`.
+
 Agen tidak mewarisi riwayat obrolan ini, jadi jangan berasumsi ia tahu sesuatu yang tidak kamu tulis di prompt atau di `tim/`.
 
 **Jangan mengerjakan tugas peran lain sendiri**, walaupun terlihat cepat. Kalau agen gagal atau berhenti, panggil lagi dengan instruksi yang lebih jelas, atau laporkan ke Bos.
@@ -130,13 +140,19 @@ Dipakai lewat peluncur `tim`, atau kalau Bos memanggil peran secara langsung. Se
 3. Kerjakan, verifikasi, tulis serah-terima, lalu tulis `tim/berikutnya.txt` sesuai bagian "Berikutnya" di file peran.
 4. Tutup dengan ringkasan dan cara pindah: dengan peluncur, keluar dari sesi (`/exit`); tanpa peluncur, `/clear` lalu `lanjut`.
 
+## Claude × Codex
+
+Baca `referensi/claude-x-codex.md` sebelum memanggil Codex (resep izin, antrean dengan batas waktu, pelajaran) dan `referensi/codex-sebagai-otak.md` bila Claude bermasalah dan Codex harus memegang peran PM. Skrip pendukung ada di `tim/interoperabilitas/skrip/` proyek.
+
 ## Hemat token
+
+Baca `referensi/hemat-token.md` (angka nyata dan 10 aturan). Yang paling besar: jangan polling dengan LLM (pakai `tim-pengawas.sh` + Monitor), jaga sesi PM pendek (checkpoint lalu /compact), laporan maksimal 8 baris, lingkup sempit.
 
 Biaya terbesar tim adalah jumlah agen dan apa yang dibaca tiap agen baru, bukan isi skill ini.
 
 - **Lanjutkan, jangan panggil baru.** Perbaikan, tiket berikutnya di area yang sama, dan cek ulang dikirim ke agen yang sudah ada lewat SendMessage. Agen baru hanya untuk peran atau area baru.
 - **Prompt berisi penunjuk.** Sebut path dan bagian (`PRD.md` F13, `spec.md` §5) atau path:baris, bukan "baca seluruh dokumen". Agen membaca hanya penunjuk itu dan file perannya.
-- **Sonnet bekerja, Opus menasihati.** Setelan yang disarankan untuk sesi PM: model utama Sonnet dengan advisor Opus (`/model sonnet`, lalu `/advisor opus`). Agen mewarisi advisor itu, jadi Opus hanya dipakai di titik keputusan (lihat bagian Advisor di aturan tim), bukan di setiap langkah.
+- **Sonnet bekerja, Opus menasihati (bawaan hemat).** Sesi PM: model utama Sonnet dengan advisor Opus (`/model sonnet`, lalu `/advisor opus`); Opus dipakai hanya di titik keputusan. Untuk proyek yang penalarannya berat atau bila Sonnet sebagai PM sering keliru, pakai `/model opus` penuh: lebih mahal per giliran tetapi lebih sedikit salah dan ulang. Sebutkan pilihannya ke Bos di pesan pertama.
 - **Model agen ditetapkan di file agen**: DevOps memakai `haiku`, peran lain `sonnet`. Pakai parameter `model: opus` di tool Agent hanya kalau Bos memintanya.
 - **Jaga sesi PM tetap pendek.** Advisor membaca ulang seluruh percakapan setiap dipanggil. Setelah batch `LULUS` dan di-commit, sarankan Bos menjalankan `/compact`; isi kerja tetap aman di `tim/`.
 - **Gambar mahal.** Tangkapan layar hanya untuk menilai tampilan; perilaku dicek lewat teks atau DOM.

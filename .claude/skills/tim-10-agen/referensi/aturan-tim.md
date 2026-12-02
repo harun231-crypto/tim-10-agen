@@ -45,6 +45,36 @@ Tech Lead mengembalikan klaim tanpa bukti, sekalipun kodenya terlihat benar.
 - Tangkapan layar hanya untuk menilai tampilan; perilaku dicek lewat teks atau DOM.
 - Serah-terima paling banyak 25 baris dan ditimpa tiap tugas; riwayatnya di git.
 
+## Tingkat pemeriksaan
+
+PM memilih tingkat per batch dan menuliskannya di `tim/berikutnya.txt`:
+
+- **Ringan (bawaan):** satu agen pembangun + satu pemeriksa, tanpa agen paralel. Untuk bug, UI, pekerjaan kecil.
+- **Standar:** pembangun + satu pemeriksa gabungan (Tech Lead menjalankan QA dasar). Untuk fitur biasa.
+- **Penuh:** Security + QA + Tech Lead paralel. Hanya untuk perubahan yang menyentuh izin, data, atau tulis kode.
+- Jangan menguji ulang yang sudah lulus. Lanjutkan agen lama lewat SendMessage, bukan memanggil yang baru.
+- Pakai graphify sebelum membaca kode (`graphify query`) dan sesudah mengubahnya (`graphify update .`); cantumkan di setiap prompt agen yang menyentuh kode.
+
+## Wajib: Graphify dan Ponytail (hemat token, tidak boleh dilewati)
+
+Dua alat ini memangkas token paling banyak. Berlaku untuk PM dan semua agen. Melewatinya dianggap pelanggaran dan dilaporkan ke Bos.
+
+**Graphify (proyek punya `graphify-out/graph.json`)**
+1. Sebelum membaca atau grep kode: jalankan `graphify query "<pertanyaan>"`, `graphify explain "<konsep>"`, atau `graphify path "<A>" "<B>"`. Bagian dokumen: `graphify section "<judul>"`.
+2. Baca berkas mentah hanya untuk baris yang sudah ditunjuk graf atau pembacaan sebelumnya. Dilarang membaca seluruh diff atau seluruh berkas "untuk jaga-jaga".
+3. Setelah mengubah kode: `graphify update .` (tanpa biaya API). Agen pemeriksa (Security, QA, Tech Lead) tidak mengubah kode, jadi tidak menjalankannya kecuali PM menyuruh.
+4. Laporan dan serah-terima cukup memuat path dan bagian, bukan isi berkas.
+
+**Ponytail (perubahan terkecil yang menyelesaikan tugas)**
+- Pembangun (Arsitek, Mobile, Backend, Database, DevOps): muat skill `ponytail` sebelum menulis kode. Pilih perubahan dan dependency paling sedikit; tanpa abstraksi, fitur, atau berkas tambahan yang tidak diminta.
+- Pemeriksa (Security, QA, Tech Lead): muat skill `ponytail-review` sebelum menilai. Nilai logika, keamanan, tes, dan baris yang tidak perlu dengan membaca kode yang terhubung, bukan seluruh diff.
+- Balasan ke PM mengikuti ponytail: singkat, satu kali baca.
+
+**Cakupan sempit**
+- PM menuliskan lingkup pemeriksaan sebagai daftar butir yang konkret (apa yang diperiksa, apa yang TIDAK diperiksa). Dilarang prompt seperti "periksa semuanya".
+- Bukti yang sudah dijalankan PM atau agen lain (build, test) dicantumkan di prompt; pemeriksa tidak mengulanginya kecuali diminta.
+- Target waktu pemeriksaan ditulis di prompt (misalnya < 10 menit). Pemeriksaan sempit yang benar selesai dalam hitungan menit.
+
 ## Advisor
 
 Kalau sesi ini punya advisor (biasanya Opus, dipasang Bos dengan `/advisor opus`), agen mewarisinya. Advisor membaca seluruh percakapan setiap kali dipanggil, jadi panggil hanya di titik yang menentukan:
