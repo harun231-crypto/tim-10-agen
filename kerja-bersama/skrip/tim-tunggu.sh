@@ -3,7 +3,7 @@
 # Mencetak pesan baru (satu JSON per baris) lalu keluar 0; habis waktu keluar 1 tanpa cetakan. Kursor disimpan di tim/obrolan/.kursor-<nama>.
 set -uo pipefail
 nama=${1:?claude|codex}; batas=${2:-240}
-dir=${TIM_OBROLAN:-$(cd "$(dirname "$0")/../../obrolan" && pwd)}; kotak="$dir/$nama.jsonl"; kursor="$dir/.kursor-$nama"
+dir=${TIM_OBROLAN:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)/tim/obrolan}; mkdir -p "$dir"; kotak="$dir/$nama.jsonl"; kursor="$dir/.kursor-$nama"
 touch "$kotak"; [[ -f $kursor ]] || wc -l < "$kotak" > "$kursor"
 fin=$(( $(date +%s) + batas ))
 while (( $(date +%s) < fin )); do

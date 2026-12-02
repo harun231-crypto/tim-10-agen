@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Buka dua terminal berdampingan: Codex chat dan Claude Code chat, plus jendela obrolan antar-agen.
-# Pakai: tim-dua-terminal.sh   (dari mana saja; memakai root repo ini). Menutup jendela tidak merusak apa pun.
+# Pakai: tim-dua-terminal.sh   (dari dalam proyek mana pun; memakai root repo git proyek itu). Menutup jendela tidak merusak apa pun.
 set -euo pipefail
-repo=$(cd "$(dirname "$0")/../../.." && pwd); sk="$repo/tim/interoperabilitas/skrip"
+repo=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "Jalankan dari dalam proyek (folder git)." >&2; exit 1; }; sk=$(cd "$(dirname "$0")" && pwd)
 term=$(command -v konsole || command -v x-terminal-emulator || true)
 [[ -n $term ]] || { echo "Terminal tidak ditemukan" >&2; exit 1; }
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Tampilan percakapan antar-agen untuk Bos (mengikuti semua.jsonl, berwarna). Menutup jendela tidak mengganggu agen.
-dir=${TIM_OBROLAN:-$(cd "$(dirname "$0")/../../obrolan" && pwd)}; touch "$dir/semua.jsonl"
+dir=${TIM_OBROLAN:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)/tim/obrolan}; mkdir -p "$dir"; touch "$dir/semua.jsonl"
 printf '\033[1;33m== Obrolan antar-agen (Claude x Codex) ==\033[0m\n'
 tail -n 20 -F "$dir/semua.jsonl" | node -e '
 const rl=require("readline").createInterface({input:process.stdin});

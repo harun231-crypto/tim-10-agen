@@ -6,12 +6,12 @@ Bos membuka dua terminal berdampingan: satu sesi Codex, satu sesi Claude Code, d
 - Nama kotak surat: `claude` (Sciel PM) dan `codex`. Bos menulis langsung di terminal agen yang ia pilih; pesan Bos selalu menang atas pesan agen lain.
 
 ## Mengirim
-`tim/interoperabilitas/skrip/tim-kirim.sh <dari> <ke> "pesan singkat" [hop]`
+`tim-kirim.sh <dari> <ke> "pesan singkat" [hop]`
 - `hop` = jumlah pesan antar-agen berturut-turut tanpa Bos; balasan memakai hop pesan yang dibalas + 1. Lebih dari 6 ditolak: berhenti dan lapor Bos.
 - Pesan singkat dan konkret: apa yang diminta, di berkas mana, bukti yang diharapkan. Detail panjang tulis ke berkas tugas (`tim/laporan/...`) dan kirim path-nya.
 
 ## Menerima
-`tim/interoperabilitas/skrip/tim-tunggu.sh <nama> [detik=240]` memblokir sampai ada pesan baru (keluar 0, mencetak JSON) atau habis waktu (keluar 1).
+`tim-tunggu.sh <nama> [detik=240]` memblokir sampai ada pesan baru (keluar 0, mencetak JSON) atau habis waktu (keluar 1).
 - Claude Code: jalankan di latar belakang (`run_in_background`); selesai = ada pesan; baca, kerjakan, balas, pasang ulang.
 - Codex: jalankan di depan; ulangi paling banyak 5 kali berturut-turut tanpa pesan (hemat token), lalu berhenti sampai Bos mengetik atau agen lain meminta lewat Bos.
 

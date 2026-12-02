@@ -4,7 +4,7 @@
 # Pengaman putaran: tiap balasan agen menaikkan hop; lebih dari TIM_MAKS_HOP (6) berturut-turut tanpa Bos ditolak.
 set -euo pipefail
 dari=${1:?dari}; ke=${2:?ke}; pesan=${3:?pesan}; hop=${4:-0}
-dir=${TIM_OBROLAN:-$(cd "$(dirname "$0")/../../obrolan" && pwd)}; maks=${TIM_MAKS_HOP:-6}
+dir=${TIM_OBROLAN:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)/tim/obrolan}; mkdir -p "$dir"; maks=${TIM_MAKS_HOP:-6}
 [[ $dari == bos ]] && hop=0
 (( hop > maks )) && { echo "DITOLAK: $hop pesan antar-agen tanpa Bos (batas $maks). Tunggu Bos." >&2; exit 3; }
 node -e '

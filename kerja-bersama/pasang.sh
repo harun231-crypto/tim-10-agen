@@ -1,16 +1,22 @@
 #!/usr/bin/env bash
-# Pasang kerja bersama Claude Code × Codex ke SEBUAH PROYEK. Pakai (dari akar proyek): bash <path-ke-repo>/kerja-bersama/pasang.sh
-# Menyalin skrip ke tim/interoperabilitas/skrip, protokol ke tim/obrolan, profil Codex ke .codex/agents,
-# dan skill tim-10-agen ke ~/.codex/skills (bila ~/.codex ada). Tidak menimpa berkas yang sudah ada.
+# Pasang SEKALI, berlaku di semua proyek. Pakai: bash kerja-bersama/pasang.sh [--proyek]
+#   (tanpa opsi) : skrip tim-* ke ~/.local/bin, skill tim-10-agen ke ~/.codex/skills, petunjuk global untuk Codex di ~/.codex/AGENTS.md.
+#   --proyek     : tambahan khusus proyek saat ini (jalankan dari akar proyek): profil peran Codex ke .codex/agents dan AGENTS.md bila belum ada.
 set -euo pipefail
-src=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$src/.." && pwd); proj=$(pwd -P)
-[[ -d .git ]] || { echo "Jalankan dari akar proyek (folder yang berisi .git)." >&2; exit 1; }
-mkdir -p tim/interoperabilitas/skrip tim/interoperabilitas/agen tim/obrolan
-cp -n "$src"/skrip/*.sh tim/interoperabilitas/skrip/; chmod +x tim/interoperabilitas/skrip/*.sh
-cp -n "$src"/agen/*.toml tim/interoperabilitas/agen/
-cp -n "$src"/pasang-codex.mjs tim/interoperabilitas/
-cp -n "$src"/obrolan/PROTOKOL.md tim/obrolan/
-[[ -f AGENTS.md ]] || printf '# %s\n\nSesi utama menjalankan PM (Sciel). Baca tim/obrolan/PROTOKOL.md dan skill tim-10-agen (referensi/claude-x-codex.md, hemat-token.md).\n' "$(basename "$proj")" > AGENTS.md
-node tim/interoperabilitas/pasang-codex.mjs || true
-if [[ -d $HOME/.codex ]]; then mkdir -p "$HOME/.codex/skills/tim-10-agen"; cp -rn "$repo/.claude/skills/tim-10-agen/." "$HOME/.codex/skills/tim-10-agen/"; fi
-echo "Terpasang di $proj. Skrip: tim/interoperabilitas/skrip/ ; dua terminal: tim-dua-terminal.sh ; panduan: skill tim-10-agen/referensi/."
+src=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$src/.." && pwd)
+bin="$HOME/.local/bin"; mkdir -p "$bin"
+for f in "$src"/skrip/*.sh; do cp -f "$f" "$bin/$(basename "$f")"; chmod +x "$bin/$(basename "$f")"; done
+mkdir -p "$HOME/.codex/skills/tim-10-agen"; cp -rf "$repo/.claude/skills/tim-10-agen/." "$HOME/.codex/skills/tim-10-agen/"
+cp -f "$src/obrolan/PROTOKOL.md" "$HOME/.codex/skills/tim-10-agen/referensi/protokol-dua-terminal.md"
+ga="$HOME/.codex/AGENTS.md"; mark="<!-- tim-10-agen -->"
+if ! grep -qF "$mark" "$ga" 2>/dev/null; then
+  { echo; echo "$mark"; echo "Bila Bos menyebut tim-10-agen, Sciel, atau PM: baca ~/.codex/skills/tim-10-agen/SKILL.md dan referensi/claude-x-codex.md, codex-sebagai-otak.md, hemat-token.md. Jalankan peran Sciel (PM) sesuai gaya-pm.md. Skrip tim-worker.sh, tim-rantai.sh, tim-pengawas.sh, tim-kirim.sh, tim-tunggu.sh ada di PATH."; echo "$mark"; } >> "$ga"
+fi
+if [[ ${1:-} == --proyek ]]; then
+  [[ -d .git ]] || { echo "--proyek: jalankan dari akar proyek (folder .git)." >&2; exit 1; }
+  mkdir -p .codex/agents; cp -n "$src"/agen/*.toml .codex/agents/ 2>/dev/null || true
+  [[ -f AGENTS.md ]] || printf '# %s\n\nSesi utama menjalankan PM (Sciel). Baca skill tim-10-agen (referensi/claude-x-codex.md, hemat-token.md).\n' "$(basename "$PWD")" > AGENTS.md
+  mkdir -p tim/obrolan
+fi
+case ":$PATH:" in *":$bin:"*) ;; *) echo "Catatan: tambahkan $bin ke PATH (mis. di ~/.bashrc)." ;; esac
+echo "Terpasang. Skrip: $bin (tim-*.sh); skill Codex: ~/.codex/skills/tim-10-agen; petunjuk: $ga"
