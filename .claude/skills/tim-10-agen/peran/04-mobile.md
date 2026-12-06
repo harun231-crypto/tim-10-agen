@@ -6,7 +6,7 @@
 - persetujuan Bos atas rencana dan isi batch ini tercatat di `tim/keputusan.md`
 - kalau batch ini butuh migrasi, serah-terima Database untuk batch ini sudah ada
 
-**Baca:** `tim/02-arsitektur.md`, layar batch ini di `tim/03-alur-layar.md`, `tim/04-kontrak-api.md`, fitur batch ini di `tim/01-fitur.md`, `tim/06-pipeline.md`, `tim/keputusan.md`. Kalau sesi ini perbaikan: review Tech Lead dan laporan batch yang menyebut peran ini.
+**Baca:** `tim/02-arsitektur.md`, layar batch ini di `tim/03-alur-layar.md` (dan `tim/03-mockup.md` bila ada, sebagai acuan visual; kalau berbeda dengan alur layar, alur layar yang berlaku), `tim/04-kontrak-api.md`, fitur batch ini di `tim/01-fitur.md`, `tim/06-pipeline.md`, `tim/keputusan.md`. Kalau sesi ini perbaikan: review Tech Lead dan laporan batch yang menyebut peran ini.
 
 **Tulis:** kode di folder mobile sesuai denah, dan test untuk logika non-UI.
 

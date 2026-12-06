@@ -21,10 +21,12 @@ Diambil pada 23 November 2026. Isi tiap skill sudah diperiksa: tidak ada perinta
 | `systematic-debugging` | Mencari akar masalah bug | QA | [obra/superpowers](https://github.com/obra/superpowers) `22f0b46` | MIT |
 | `verification-before-completion` | Tidak mengklaim selesai tanpa bukti | semua peran pelaksana | [obra/superpowers](https://github.com/obra/superpowers) `22f0b46` | MIT |
 | `webapp-testing` | Uji aplikasi web dengan Playwright | QA | [anthropics/skills](https://github.com/anthropics/skills) `e4bb5d9` | Apache 2.0 |
+| `graphify` | Peta pengetahuan kode dan dokumen; agen bertanya ke graf, bukan membaca berkas | semua peran yang menyentuh kode | paket PyPI [`graphifyy`](https://pypi.org/project/graphifyy/) 0.9.127 (6 Desember 2026) | Apache 2.0 (juga memuat LICENSE-MIT) |
 | `differential-review` | Review keamanan atas perubahan kode | Security, Tech Lead | [trailofbits/skills](https://github.com/trailofbits/skills) `149d7b2` | CC BY-SA 4.0 |
 
 Catatan:
 - `systematic-debugging` menyebut nama skill lain dengan awalan `superpowers:`. Di repo ini skill yang sama terpasang tanpa awalan (`test-driven-development`, `verification-before-completion`).
+- `graphify` pengecualian dari pernyataan di atas: skill-nya memasang paket `graphifyy` dari PyPI lewat `pip` bila belum ada, dan `pasang.sh` juga memasangnya. Skill-nya disalin utuh dari paket versi 0.9.127.
 - `webapp-testing` butuh Python dan Playwright; `web-quality-audit` butuh `jq`; `ui-ux-pro-max` butuh Python 3. Memasang alat itu termasuk keputusan Bos.
 
 ## Pilihan tambahan (tidak disertakan)

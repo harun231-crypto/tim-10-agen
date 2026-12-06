@@ -57,7 +57,7 @@ PM memilih tingkat per batch dan menuliskannya di `tim/berikutnya.txt`:
 
 ## Wajib: Graphify dan Ponytail (hemat token, tidak boleh dilewati)
 
-Dua alat ini memangkas token paling banyak. Berlaku untuk PM dan semua agen. Melewatinya dianggap pelanggaran dan dilaporkan ke Bos.
+Dua alat ini memangkas token paling banyak. Berlaku untuk PM dan semua agen. Melewatinya dianggap pelanggaran dan dilaporkan ke Bos. Cara pasang dan pakai: `referensi/graphify-ponytail.md`.
 
 **Graphify (proyek punya `graphify-out/graph.json`)**
 1. Sebelum membaca atau grep kode: jalankan `graphify query "<pertanyaan>"`, `graphify explain "<konsep>"`, atau `graphify path "<A>" "<B>"`. Bagian dokumen: `graphify section "<judul>"`.
@@ -90,7 +90,7 @@ Jangan panggil advisor untuk hal kecil (ganti nama, satu baris, membaca file). S
 |---|---|
 | `00-brief.md`, `01-fitur.md`, `keputusan.md`, `berikutnya.txt` | PM |
 | `02-arsitektur.md`, `04-kontrak-api.md` | Arsitek |
-| `03-alur-layar.md` | Desainer |
+| `03-alur-layar.md`, `03-mockup.md` | Desainer |
 | `05-skema-db.md` | Database |
 | `06-pipeline.md` | DevOps |
 | `serah-terima/<peran>.md` | masing-masing peran |

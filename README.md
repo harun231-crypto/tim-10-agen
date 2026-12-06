@@ -30,7 +30,7 @@ Tiap peran dibekali skill terbaik di bidangnya. Daftar sumber dan lisensinya ada
 |---|---|---|
 | `pm` (sesi utama) | Memecah ide jadi fitur, memimpin tim, bicara dengan Bos | — (bergaya Sciel, lihat di bawah) |
 | `arsitek` | Pilihan stack, denah folder, kontrak API | ponytail, skill stack (React/Next, React Native, Flutter, PostgreSQL) |
-| `desainer` | Alur layar, state, dan teks UI | ui-ux-pro-max, frontend-design, accessibility, stop-slop |
+| `desainer` | Alur layar, state, dan teks UI; mockup visual bila sesinya punya Claude Design | ui-ux-pro-max, frontend-design, accessibility, stop-slop, Claude Design (opsional) |
 | `mobile` | Layar aplikasi mobile atau frontend web | frontend-design, ui-ux-pro-max, skill stack, test-driven-development |
 | `backend` | Endpoint persis sesuai kontrak | ponytail, test-driven-development, supabase-postgres-best-practices |
 | `database` | Skema dan migrasi tanpa tabel dobel | supabase-postgres-best-practices |
@@ -175,6 +175,7 @@ Untuk kerja kecil tidak perlu semua peran. Contohnya bug: `qa` → peran pemilik
 | `01-fitur.md` | Daftar fitur, prioritas, kriteria terima |
 | `02-arsitektur.md` | Stack, denah folder, konvensi |
 | `03-alur-layar.md` | Layar dan navigasi |
+| `03-mockup.md` | Tautan mockup Claude Design dan pemetaan layar (opsional) |
 | `04-kontrak-api.md` | Kontrak antara Mobile dan Backend |
 | `05-skema-db.md` | Tabel, relasi, index |
 | `06-pipeline.md` | Perintah build, test, lint |
@@ -219,7 +220,7 @@ Tim bisa memakai **dua penyedia sekaligus**: Claude memegang PM, Backend, QA, Se
 - **Pasang sekali, berlaku di semua proyek:** `git clone https://github.com/harun231-crypto/tim-10-agen` lalu `bash tim-10-agen/kerja-bersama/pasang.sh`. Skrip `tim-*.sh` masuk ke `~/.local/bin` (pastikan ada di PATH), skill masuk ke `~/.codex/skills`, dan petunjuk singkat untuk Codex ditambahkan ke `~/.codex/AGENTS.md`. Proyek baru tidak perlu pemasangan apa pun: buka Codex atau Claude Code lalu ketik "pakai tim-10-agen" (bila ingin profil peran Codex per proyek: `pasang.sh --proyek` dari akar proyek). Untuk Claude Code, pasang plugin sekali (`/plugin install tim --marketplace harun231-crypto/tim-10-agen`).
 - **Panduan** (di skill `tim-10-agen/referensi/`): `claude-x-codex.md` (resep izin Codex yang terbukti, antrean aman, pelajaran mahal), `codex-sebagai-otak.md` (Codex menjadi PM saat Claude kehabisan kuota, lalu kembali), `hemat-token.md` (angka nyata dan 10 aturan).
 - **Skrip** (`kerja-bersama/skrip/`, terpasang global sebagai `tim-*.sh`): `tim-worker.sh` (satu pekerja Codex/Claude dengan batas waktu, log, deteksi kuota), `tim-rantai.sh` (antrean), `tim-cek.sh` (pembunuh proses macet), **`tim-pengawas.sh` (pengawas tanpa LLM: hanya mencetak saat ada kejadian, jadi tidak membakar token untuk polling)**, `tim-kirim.sh`/`tim-tunggu.sh`/`tim-obrolan.sh`/`tim-dua-terminal.sh` (dua terminal Codex chat dan Claude Code chat yang saling memerintah lewat kotak surat).
-- **Hemat token:** jangan polling dengan LLM, jaga sesi PM pendek (checkpoint lalu `/compact`), laporan maksimal 8 baris, lingkup sempit di setiap prompt, Graphify sebelum membaca kode, Ponytail sebelum menulis.
+- **Hemat token:** jangan polling dengan LLM, jaga sesi PM pendek (checkpoint lalu `/compact`), laporan maksimal 8 baris, lingkup sempit di setiap prompt, Graphify sebelum membaca kode, Ponytail sebelum menulis (panduan: `.claude/skills/tim-10-agen/referensi/graphify-ponytail.md`).
 
 ## Tips hemat
 
